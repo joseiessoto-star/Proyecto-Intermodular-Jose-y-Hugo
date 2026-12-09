@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dice Heroes: Auto Dungeon. Discover characters, dice, game modes and news about our Roblox adventure.">
+  <title>Dice Heroes: Auto Dungeon</title>
+  <style>
+    :root {
+      --fondo: #100d20;
+      --panel: #211a3a;
+      --panel2: #2b2250;
+      --morado: #8057e8;
+      --rosa: #ec73c7;
+      --dorado: #ffc857;
+      --texto: #f7f3ff;
+      --suave: #c9c1df;
+      --verde: #57d69a;
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Arial, Helvetica, sans-serif;
+      color: var(--texto); background: var(--fondo); line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(16,13,32,.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid #ffffff18;
+    }
+    .nav {
+      max-width: 1120px; margin: auto; padding: 14px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .logo { font-weight: 900; letter-spacing: 1px; color: var(--dorado); }
+    .links { display: flex; flex-wrap: wrap; gap: 18px; font-size: .92rem; color: var(--suave); }
+    .links a:hover { color: white; }
+    .hero {
+      min-height: 470px; display: grid; place-items: center; text-align: center;
+      padding: 85px 20px; overflow: hidden; position: relative;
+      background: radial-gradient(circle at 50% 20%, #6544ad 0, #34215f 38%, #17112d 78%);
+    }
+    .hero:before, .hero:after {
+      content: "✦"; position: absolute; color: #ffffff25; font-size: 110px;
+    }
+    .hero:before { left: 9%; top: 45px; transform: rotate(-18deg); }
+    .hero:after { right: 10%; bottom: 30px; transform: rotate(20deg); }
+    .hero-content { max-width: 760px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--dorado); text-transform: uppercase; letter-spacing: 3px; font-size: .8rem; font-weight: bold; }
+    h1 { font-size: clamp(2.5rem, 7vw, 4.8rem); line-height: 1.04; margin: 12px 0; }
+    h1 span { color: var(--dorado); }
+    .hero p { color: #e4dcf7; font-size: 1.15rem; max-width: 620px; margin: 18px auto 28px; }
+    .botones { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; border: 0; border-radius: 9px; padding: 12px 20px;
+      font-weight: bold; cursor: pointer; transition: .2s; font-size: .95rem;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .primario { background: var(--dorado); color: #261b37; }
+    .secundario { background: #ffffff; color: #30204e; }
+    main { max-width: 1120px; margin: auto; padding: 22px; }
+    section { padding: 52px 0 18px; }
+    .titulo { text-align: center; margin-bottom: 28px; }
+    .titulo h2 { font-size: 2rem; margin: 0 0 8px; }
+    .titulo p { color: var(--suave); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card {
+      background: linear-gradient(145deg, var(--panel2), var(--panel));
+      border: 1px solid #ffffff17; border-radius: 15px; padding: 23px;
+    }
+    .icono { font-size: 2rem; }
+    .card h3 { margin: 8px 0; }
+    .card p { color: var(--suave); margin-bottom: 0; }
+    .dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; background: var(--panel); }
+    th, td { padding: 13px 15px; text-align: left; border-bottom: 1px solid #ffffff18; }
+    th { background: #392b65; color: var(--dorado); }
+    tr:last-child td { border-bottom: 0; }
+    .nota { color: var(--suave); font-size: .85rem; margin-top: 10px; }
+    .barra-fondo { height: 15px; background: #ffffff20; border-radius: 30px; overflow: hidden; margin: 14px 0; }
+    .barra { width: 0%; height: 100%; background: linear-gradient(90deg, var(--verde), #a1edbd); transition: width .8s; }
+    .cantidad { color: var(--verde); font-size: 1.6rem; font-weight: 800; }
+    .noticia { border-left: 3px solid var(--rosa); padding: 5px 0 5px 15px; margin: 17px 0; }
+    .noticia small { color: var(--rosa); font-weight: bold; }
+    form { display: grid; gap: 12px; }
+    input, textarea {
+      width: 100%; padding: 12px 13px; border: 1px solid #ffffff30;
+      border-radius: 8px; background: #17122b; color: white; font: inherit;
+    }
+    textarea { min-height: 115px; resize: vertical; }
+    .aviso { color: var(--suave); font-size: .85rem; }
+    footer { margin-top: 55px; padding: 28px 20px; text-align: center; background: #0a0813; color: var(--suave); }
+    footer a { color: var(--dorado); }
+    @media (max-width: 760px) {
+      .nav { flex-direction: column; }
+      .links { justify-content: center; gap: 12px; }
+      .grid, .dos-columnas { grid-template-columns: 1fr; }
+      section { padding-top: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="logo" href="#inicio">🎲 DICE HEROES</a>
+      <div class="links">
+        <a href="#inicio">Home</a>
+        <a href="#juego">The game</a>
+        <a href="#probabilidades">Dice</a>
+        <a href="#noticias">News</a>
+        <a href="#asociacion">About us</a>
+        <a href="#donar">Donate</a>
+        <a href="#contacto">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="eyebrow">An adventure created by our team</div>
+      <h1>DICE HEROES:<br><span>AUTO DUNGEON</span></h1>
+      <p>Roll the dice, collect heroes and build your team! Explore dungeons, overcome challenges and play your way.</p>
+      <div class="botones">
+        <a class="btn primario" href="#juego">Discover the game</a>
+        <a class="btn secundario" href="#comunidad">Community</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="juego">
+      <div class="titulo">
+        <h2>What is the game about?</h2>
+        <p>A Roblox game where every hero can make a difference.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="icono">🎲</div><h3>Collect heroes</h3><p>Use dice to obtain characters of different rarities and build your collection.</p></article>
+        <article class="card"><div class="icono">⚔️</div><h3>Battle Royale</h3><p>Prepare your team and take part in exciting, challenging matches.</p></article>
+        <article class="card"><div class="icono">🏰</div><h3>Auto Dungeons</h3><p>Enter dungeons and let your team fight in auto mode, or play manually.</p></article>
+      </div>
+    </section>
+
+    <section id="probabilidades">
+      <div class="titulo">
+        <h2>Dice probabilities</h2>
+        <p>Transparency so everyone knows how the system works.</p>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>Rarity</th><th>Example probability</th></tr></thead>
+          <tbody>
+            <tr><td>Common</td><td>60 %</td></tr>
+            <tr><td>Rare</td><td>25 %</td></tr>
+            <tr><td>Epic</td><td>10 %</td></tr>
+            <tr><td>Legendary</td><td>4 %</td></tr>
+            <tr><td>Mythic</td><td>1 %</td></tr>
+          </tbody>
+        </table>
+        <p class="nota">Note: these percentages are examples for this prototype (they add up to 100%). Before the game is published, they will be replaced with the final, actual probabilities, which will also be shown inside Roblox.</p>
+      </div>
+    </section>
+
+    <section id="noticias">
+      <div class="titulo"><h2>Latest news</h2><p>Updates on the development of Dice Heroes.</p></div>
+      <div class="card">
+        <div class="noticia"><small>DEVELOPMENT</small><h3>The Dice Heroes project begins</h3><p>We are preparing the characters, dice and the first game modes.</p></div>
+        <div class="noticia"><small>COMING SOON</small><h3>New dungeons</h3><p>We are working on challenges where teams can put their skills to the test.</p></div>
+        <div class="noticia"><small>COMUNIDAD</small><h3>We want to hear your ideas</h3><p>Send us suggestions for future heroes, events and improvements.</p></div>
+      </div>
+    </section>
+
+    <section id="asociacion">
+      <div class="titulo"><h2>Dice Guardians Association</h2><p>A gaming project with a charitable purpose.</p></div>
+      <div class="card">
+        <p>We are a small non-profit association created to develop <strong>Dice Heroes</strong>. We want to build a fun and active community. Part of the money raised through microtransactions and donations will go to a charitable cause.</p>
+        <p>We also want players to have ways to obtain characters without relying on chance, and to make sure the rules and probabilities are clear.</p>
+      </div>
+    </section>
+
+    <section id="donar">
+      <div class="titulo"><h2>Charitable impact</h2><p>Small contributions can support a good cause.</p></div>
+      <div class="card">
+        <div class="cantidad">€120 raised</div>
+        <div class="barra-fondo"><div class="barra" id="barra"></div></div>
+        <p>Example goal: €500</p>
+        <p class="nota">This counter is for demonstration only. Real donations will be enabled once the association has a secure payment system and publishes the name of the recipient organization.</p>
+        <button class="btn primario" onclick="alert('Thank you for your interest! The donation system is not available in this prototype yet.')">I want to contribute</button>
+      </div>
+    </section>
+
+    <section id="comunidad">
+      <div class="titulo"><h2>Join the community</h2><p>Follow the project and share your ideas.</p></div>
+      <div class="grid">
+        <article class="card"><div class="icono">🎮</div><h3>Play on Roblox</h3><p>Once the game is published, the link to play will be available here.</p></article>
+        <article class="card"><div class="icono">💬</div><h3>Discord</h3><p>A place to talk about the game, share suggestions and get the latest updates.</p></article>
+        <article class="card"><div class="icono">💡</div><h3>Get involved</h3><p>Tell us which heroes, dungeons or features you would like to see.</p></article>
+      </div>
+      <p class="nota">The official Roblox and Discord links will be added when they are available.</p>
+    </section>
+
+    <section id="contacto">
+      <div class="titulo"><h2>Contact</h2><p>Do you have a question, found a bug or want to suggest an improvement?</p></div>
+      <div class="card">
+        <form id="formulario">
+          <label for="nombre">Name or nickname</label>
+          <input id="nombre" name="nombre" type="text" placeholder="Your name or nickname" required>
+          <label for="correo">Email address</label>
+          <input id="correo" name="correo" type="email" placeholder="yourname@example.com" required>
+          <label for="mensaje">Message</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Write your message here..." required></textarea>
+          <button class="btn primario" type="submit">Send message</button>
+          <p class="aviso" id="respuesta">Prototype: this form does not send data to a server yet.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>🎲 Dice Heroes: Auto Dungeon</strong> · Proyecto de Dice Guardians Association</p>
+    <p>Academic prototype · <a href="#inicio">Back to top ↑</a></p>
+    <p class="aviso">Privacy · Cookies · Community guidelines (coming soon)</p>
+  </footer>
+
+  <script>
+    // Example charity counter animation
+    window.addEventListener('load', function () {
+      document.getElementById('barra').style.width = (120 / 500 * 100) + '%';
+    });
+
+    // The form displays a notice: it does not send or store information.
+    document.getElementById('formulario').addEventListener('submit', function (evento) {
+      evento.preventDefault();
+      document.getElementById('respuesta').textContent =
+        'Thank you! This form is a demo and does not send messages yet.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
